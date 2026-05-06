@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CASINO | Играй, проигрывай</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+    <!-- Верхняя панель с кнопками (видна только на экране авторизации) -->
+    <div class="top-bar" id="topBar">
+        <button class="auth-btn" id="showLoginBtn">ВХОД</button>
+        <button class="auth-btn" id="showRegisterBtn">РЕГИСТРАЦИЯ</button>
+    </div>
+
+    <!-- Экран авторизации -->
+    <div id="authScreen">
+        <div class="hero">
+            <div class="casino-name">CASINO</div>
+        </div>
+        <div class="form-card" id="formContainer"></div>
+    </div>
+
+    <!-- Игровой экран (после входа) -->
+    <div id="gameScreen" class="hidden">
+        <div class="game-screen">
+            <div class="game-header">
+                <div class="balance-box">
+                    <span class="balance-label">💰 БАЛАНС</span>
+                    <span class="balance-value" id="balanceValue">0</span>
+                </div>
+                <button class="logout-game" id="logoutGameBtn">🚪 ВЫЙТИ</button>
+            </div>
+
+            <div class="reels">
+                <div class="reel"><div class="symbol" id="reel0">🍒</div></div>
+                <div class="reel"><div class="symbol" id="reel1">🍒</div></div>
+                <div class="reel"><div class="symbol" id="reel2">🍒</div></div>
+            </div>
+
+            <!-- Ставка: кнопки + ручной ввод -->
+            <div class="bet-section">
+                <div class="bet-presets">
+                    <button class="bet-option" data-bet="10">10</button>
+                    <button class="bet-option" data-bet="25">25</button>
+                    <button class="bet-option" data-bet="50">50</button>
+                    <button class="bet-option" data-bet="100">100</button>
+                    <button class="bet-option" data-bet="500">500</button>
+                </div>
+                <div class="custom-bet">
+                    <label>Своя ставка:</label>
+                    <input type="number" id="customBetInput" value="50" step="1" min="1">
+                </div>
+            </div>
+
+            <button class="spin-btn" id="spinBtn">🎲 КРУТИТЬ 🎲</button>
+            <div class="message-area" id="gameMessage">⚡ СДЕЛАЙ СТАВКУ ⚡</div>
+            <div class="paytable">
+                <span>🍒×3 = x2</span> <span>🍋×3 = x3</span> <span>🍊×3 = x5</span>
+                <span>💎×3 = x15</span> <span>⭐×3 = x30</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
